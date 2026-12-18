@@ -11,6 +11,3 @@ database_id = "685c8c54-3d2a-4fef-97d1-952a9407a9dd"
 [vars]
 DASHBOARD_URL = "https://raw.githubusercontent.com/radmanfaez-cmyk/obit-panel/main/dashboard.html"
 SUBSCRIPTION_URL = "https://raw.githubusercontent.com/radmanfaez-cmyk/obit-panel/main/subscription.html"
-
-
-#----------
