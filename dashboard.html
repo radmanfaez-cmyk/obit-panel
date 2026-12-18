@@ -3751,6 +3751,7 @@ proxyip.cmliussss.net" class="w-full px-4 py-3 rounded-xl border border-slate-20
                   return u.name.toLowerCase().includes(searchVal) || u.id.toLowerCase().includes(searchVal);
               });
 
+              tbl.className = 'block';
               tbl.innerHTML = '';
               if (filteredUsers.length === 0) {
                   tbl.innerHTML = '<div class="col-span-full px-4 py-8 text-center text-slate-400 text-sm">' + (i18n[lang]?.no_matching_users || 'No matching subscribers found') + '</div>';
@@ -3764,196 +3765,124 @@ proxyip.cmliussss.net" class="w-full px-4 py-3 rounded-xl border border-slate-20
                   return;
               }
               let tblHtml = '';
-              users.forEach((u, i) => {
-                  let sysU = usage[u.id.replace(/-/g,'').toLowerCase()] || {reqs: 0, dReqs: 0, lastDay: ''};
-                  let userReqs = sysU.reqs || 0;
-                  let userDReqs = sysU.lastDay === new Date().toISOString().split('T')[0] ? (sysU.dReqs || 0) : 0;
+              const fa = lang === 'fa';
+              const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+              const nf = (n, d) => Number(n).toLocaleString(fa ? 'fa-IR' : 'en-US', {maximumFractionDigits: d == null ? 2 : d});
+              const fmtVol = reqs => { const gb = reqs / 6000; return gb < 1 ? nf(gb * 1024, 0) + ' MB' : nf(gb, 2) + ' GB'; };
+              const btnCls = 'native-press w-8 h-8 inline-flex items-center justify-center rounded-full border transition-colors cursor-pointer ';
+              const neutralCls = btnCls + 'text-slate-500 dark:text-slate-300 bg-slate-100 hover:bg-slate-200 border-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 dark:border-slate-700';
+              const ico = d => `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">${d}</svg>`;
+              const icoFill = d => `<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">${d}</svg>`;
+              const icons = {
+                  link: ico('<path d="M10 13a5 5 0 007.07 0l3-3a5 5 0 00-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 00-7.07 0l-3 3a5 5 0 007.07 7.07l1.5-1.5"/>'),
+                  qr: ico('<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v1M14 20h1M18 18h3v3h-3z"/>'),
+                  edit: ico('<path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>'),
+                  reset: ico('<path d="M3 12a9 9 0 109-9 9 9 0 00-6.7 3L3 8"/><path d="M3 3v5h5"/>'),
+                  play: icoFill('<path d="M8 5v14l11-7z"/>'),
+                  pause: icoFill('<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'),
+                  del: ico('<path d="M3 6h18M8 6V4h8v2m-9 0l1 14h8l1-14M10 11v6M14 11v6"/>')
+              };
+              const pill = (txt, cls) => `<span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold whitespace-nowrap ${cls}">${txt}</span>`;
+              const tagCls = 'px-1.5 py-0 rounded text-[10px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700';
+              const L = {
+                  user: fa ? 'کاربر' : 'User', vol: fa ? 'حجم' : 'Volume', time: fa ? 'زمان' : 'Time',
+                  req: fa ? 'درخواست' : 'Requests', dev: fa ? 'دستگاه' : 'Devices',
+                  st: fa ? 'وضعیت' : 'Status', act: fa ? 'عملیات' : 'Actions',
+                  day: fa ? 'روز' : 'days', expired: fa ? 'منقضی' : 'Expired', unlimited: fa ? 'نامحدود' : 'Unlimited',
+                  online: fa ? 'آنلاین' : 'online', active: fa ? 'فعال' : 'Active', inactive: fa ? 'غیرفعال' : 'Inactive',
+                  link: fa ? 'کپی لینک ساب' : 'Copy Subscription Link', qr: fa ? 'صفحه اشتراک / QR' : 'Subscription page / QR',
+                  edit: fa ? 'ویرایش کاربر' : 'Edit Subscriber', reset: fa ? 'بازنشانی مصرف ترافیک' : 'Reset Traffic Metrics',
+                  resume: fa ? 'فعال‌سازی کاربر' : 'Resume User', pauseT: fa ? 'توقف کاربر' : 'Pause User',
+                  del: fa ? 'حذف کاربر' : 'Delete User', all: fa ? 'انتخاب همه' : 'Select all'
+              };
+              const thCls = 'px-3 py-3 text-xs font-bold text-slate-500 dark:text-slate-400 text-start whitespace-nowrap';
+              const tdCls = 'px-3 py-3 align-middle';
+              users.forEach(u => {
+                  const sysU = usage[u.id.replace(/-/g,'').toLowerCase()] || {reqs: 0};
+                  const userReqs = sysU.reqs || 0;
+                  const id = esc(u.id);
+                  const nameE = esc(u.name);
+                  const nowMs = Date.now();
+                  const isExp = !!(u.expiryMs && nowMs > u.expiryMs);
 
-                  const unlimitedTxt = lang === 'fa' ? 'نامحدود' : 'Unlimited';
-                  let limitTotalTxt = u.limitTotalReq ? u.limitTotalReq : unlimitedTxt;
-                  let limitDailyTxt = u.limitDailyReq ? u.limitDailyReq : unlimitedTxt;
+                  // Column 1: user + protocol tags
+                  const proto = u.userMode === 'alpha' ? ['vless'] : u.userMode === 'beta' ? ['trojan'] : ['vless', 'trojan'];
+                  const userCell = `<div class="font-bold text-sm text-slate-800 dark:text-white break-all">${nameE}</div>
+                      <div class="flex flex-wrap gap-1 mt-1">${proto.map(p => `<span class="${tagCls}">${p}</span>`).join('')}</div>`;
 
-                  let perT = u.limitTotalReq ? Math.min(100, (userReqs / u.limitTotalReq) * 100).toFixed(1) + '%' : '-';
-                  let perD = u.limitDailyReq ? Math.min(100, (userDReqs / u.limitDailyReq) * 100).toFixed(1) + '%' : '-';
+                  // Column 2: volume
+                  const limit = u.limitTotalReq || 0;
+                  const pct = limit ? Math.min(100, userReqs / limit * 100) : 0;
+                  const barColor = !limit ? '#64748b' : (userReqs >= limit ? '#ef4444' : '#3b82f6');
+                  const volCell = `<div style="min-width:130px">
+                      <div class="flex justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 mb-1" dir="ltr">
+                          <span>${fmtVol(userReqs)}</span><span>${limit ? fmtVol(limit) : '∞'}</span>
+                      </div>
+                      <div class="h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                          <div class="h-full rounded-full" style="width:${limit ? pct.toFixed(1) : 100}%;background:${barColor};${limit ? '' : 'opacity:.45'}"></div>
+                      </div></div>`;
 
-                  let expTxt = unlimitedTxt;
-                  let isExp = false;
-                  if (u.expiryMs) {
-                      let date = new Date(u.expiryMs);
-                      expTxt = lang === 'fa' ? date.toLocaleDateString('fa-IR') : date.toLocaleDateString();
-                      if (Date.now() > u.expiryMs) {
-                          const expiredTxt = lang === 'fa' ? ' (منقضی شده)' : ' (Expired)';
-                          expTxt += ` <span class="text-xs text-red-500 font-bold">${expiredTxt}</span>`;
-                          isExp = true;
-                      }
-                  }
+                  // Column 3: time
+                  let timeCell;
+                  if (!u.expiryMs) timeCell = `<span class="text-xs text-slate-500 dark:text-slate-400">${L.unlimited}</span>`;
+                  else if (isExp) timeCell = pill(L.expired, 'bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-300 border border-red-200 dark:border-red-800/30');
+                  else timeCell = `<span class="text-xs font-medium text-slate-700 dark:text-slate-200">${nf(Math.ceil((u.expiryMs - nowMs) / 86400000), 0)} ${L.day}</span>`;
 
-                  // Status badge
-                  let isAutoDisabled = u.isPaused && u.disabledReason;
-                  let statusBadge = '';
-                  if (isAutoDisabled) {
-                      statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-300 border border-red-200 dark:border-red-800/30">${lang === 'fa' ? 'غیرفعال' : 'Disabled'}</span>`;
-                  } else if (u.isPaused) {
-                      statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-300 border border-amber-200 dark:border-amber-800/30">${lang === 'fa' ? 'متوقف' : 'Paused'}</span>`;
-                  } else if (isExp) {
-                      statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-300 border border-red-200 dark:border-red-800/30">${lang === 'fa' ? 'منقضی' : 'Expired'}</span>`;
-                  } else {
-                      statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/30">${lang === 'fa' ? 'فعال' : 'Active'}</span>`;
-                  }
+                  // Column 4: requests (placeholder)
+                  const reqCell = `<span class="text-slate-400">—</span>`;
 
-                  const totalLabel = lang === 'fa' ? 'کل:' : 'Total:';
-                  const dailyLabel = lang === 'fa' ? 'روزانه:' : 'Daily:';
-                  const rLabel = lang === 'fa' ? 'درخواست' : 'r';
+                  // Column 5: devices
+                  const online = 0;
+                  const devCell = u.connLimit
+                      ? `<span class="text-xs text-slate-600 dark:text-slate-300" dir="ltr">${nf(online, 0)} / ${nf(u.connLimit, 0)}</span>`
+                      : `<span class="text-xs text-slate-600 dark:text-slate-300">${nf(online, 0)} ${L.online}</span>`;
 
-                  let linkTitle = lang === 'fa' ? 'کپی لینک ساب' : 'Copy Subscription Link';
-                  let pauseTitle = u.isPaused ? (lang === 'fa' ? 'فعال‌سازی کاربر' : 'Resume User') : (lang === 'fa' ? 'توقف کاربر' : 'Pause User');
-                  let editTitle = lang === 'fa' ? 'ویرایش کاربر' : 'Edit Subscriber';
-                  let resetTitle = lang === 'fa' ? 'بازنشانی مصرف ترافیک' : 'Reset Traffic Metrics';
-                  let deleteTitle = lang === 'fa' ? 'حذف کاربر' : 'Delete User';
-                  let copyUuidTitle = lang === 'fa' ? 'کپی شناسه' : 'Copy UUID';
+                  // Column 6: status
+                  const isActive = !u.isPaused && !isExp;
+                  const stCell = isActive
+                      ? pill(L.active, 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/30')
+                      : pill(L.inactive, 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700');
 
-                   let linkHtml = `<button onclick="copyData('sync-${u.id}')" class="native-press flex-1 flex flex-col items-center justify-center gap-0.5 text-primary hover:text-primary bg-primary/5 hover:bg-primary/15 dark:bg-primary/10 dark:hover:bg-primary/30 py-2.5 rounded-xl transition-all duration-200 cursor-pointer group" title="${linkTitle}">
-                       <svg class="w-4 h-4 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                           <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-                       </svg>
-                       <span class="text-[8px] font-bold opacity-70 group-hover:opacity-100 transition-opacity">${lang === 'fa' ? 'لینک' : 'Link'}</span>
-                   </button>`;
-
-                   let pauseBtnHtml = `<button onclick="togglePauseUser('${u.id}')" class="native-press flex-1 flex flex-col items-center justify-center gap-0.5 ${u.isPaused ? 'text-emerald-500 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/30 dark:hover:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800/30' : 'text-amber-500 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/30 dark:hover:bg-amber-900/30 border border-amber-200 dark:border-amber-800/30'} py-2.5 rounded-xl transition-all duration-200 cursor-pointer group" title="${pauseTitle}">
-                       ${u.isPaused ? `
-                       <svg class="w-4 h-4 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
-                           <path d="M8 5v14l11-7z" />
-                       </svg>
-                       <span class="text-[8px] font-bold opacity-70 group-hover:opacity-100 transition-opacity">فعال</span>
-                       ` : `
-                       <svg class="w-4 h-4 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
-                           <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
-                       </svg>
-                       <span class="text-[8px] font-bold opacity-70 group-hover:opacity-100 transition-opacity">${lang === 'fa' ? 'توقف' : 'Pause'}</span>
-                       `}
-                   </button>`;
-
-                   let editBtnHtml = `<button onclick="editUser('${u.id}')" class="native-press flex-1 flex flex-col items-center justify-center gap-0.5 text-slate-500 hover:text-primary bg-slate-100/50 hover:bg-primary/10 dark:bg-slate-800/50 dark:hover:bg-primary/30 py-2.5 rounded-xl transition-all duration-200 cursor-pointer group" title="${editTitle}">
-                       <svg class="w-4 h-4 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                           <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                       </svg>
-                       <span class="text-[8px] font-bold opacity-70 group-hover:opacity-100 transition-opacity">${lang === 'fa' ? 'ویرایش' : 'Edit'}</span>
-                   </button>`;
-
-                   let resetBtnHtml = `<button onclick="resetUserTraffic('${u.id}')" class="native-press flex-1 flex flex-col items-center justify-center gap-0.5 text-slate-500 hover:text-violet-500 bg-slate-100/50 hover:bg-violet-500/10 dark:bg-slate-800/50 dark:hover:bg-violet-500/15 py-2.5 rounded-xl transition-all duration-200 cursor-pointer group" title="${resetTitle}">
-                       <svg class="w-4 h-4 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                           <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                       </svg>
-                       <span class="text-[8px] font-bold opacity-70 group-hover:opacity-100 transition-opacity">${lang === 'fa' ? 'ریست' : 'Reset'}</span>
-                   </button>`;
-
-                   let deleteBtnHtml = `<button onclick="deleteUser('${u.id}')" class="native-press flex-1 flex flex-col items-center justify-center gap-0.5 text-red-500 bg-red-50 hover:bg-red-100 dark:bg-red-950/30 dark:hover:bg-red-900/30 py-2.5 rounded-xl transition-all duration-200 cursor-pointer group" title="${deleteTitle}">
-                       <svg class="w-4 h-4 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                           <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                       </svg>
-                       <span class="text-[8px] font-bold opacity-70 group-hover:opacity-100 transition-opacity">${lang === 'fa' ? 'حذف' : 'Delete'}</span>
-                   </button>`;
-
-                  let disableInfoHtml = '';
-                  if (isAutoDisabled) {
-                      let reasonLabel = u.disabledReason;
-                      let timeLabel = u.disabledAt ? new Date(u.disabledAt).toLocaleString() : '';
-                      let reasonTitle = lang === 'fa' ? 'علت غیرفعال‌سازی' : 'Disable Reason';
-                      let timeTitle = lang === 'fa' ? 'زمان غیرفعال‌سازی' : 'Disabled At';
-                      disableInfoHtml = `
-                          <div class="mt-2 p-2 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800/30">
-                              <div class="flex items-center gap-1.5 text-[10px] font-bold text-red-600 dark:text-red-400">
-                                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"></path></svg>
-                                  <span>${reasonTitle}:</span>
-                              </div>
-                              <div class="text-[10px] text-red-500 dark:text-red-300 mt-0.5">${reasonLabel}</div>
-                              ${timeLabel ? `<div class="text-[9px] text-slate-400 mt-1">${timeTitle}: ${timeLabel}</div>` : ''}
-                          </div>
-                      `;
-                  }
-
+                  // Column 7: actions (existing handlers only)
                   let rawSync = window.nahanProfiles?.find(p => p.id === u.id)?.sync || '';
-                  if (rawSync) {
-                      rawSync += rawSync.includes('?') ? '&flag=a' : '?flag=a';
-                  }
+                  if (rawSync) rawSync += rawSync.includes('?') ? '&flag=a' : '?flag=a';
+                  const pauseCls = btnCls + (u.isPaused
+                      ? 'text-emerald-500 bg-emerald-50 hover:bg-emerald-100 border-emerald-200 dark:bg-emerald-950/30 dark:hover:bg-emerald-900/30 dark:border-emerald-800/30'
+                      : 'text-amber-500 bg-amber-50 hover:bg-amber-100 border-amber-200 dark:bg-amber-950/30 dark:hover:bg-amber-900/30 dark:border-amber-800/30');
+                  const delCls = btnCls + 'text-red-500 bg-red-50 hover:bg-red-100 border-red-200 dark:bg-red-950/30 dark:hover:bg-red-900/30 dark:border-red-800/30';
+                  const actCell = `<div class="flex items-center gap-1.5">
+                      <button onclick="copyData('sync-${id}')" class="${neutralCls}" title="${L.link}">${icons.link}</button>
+                      <button onclick="handleQR(this)" data-id="${id}" data-name="${nameE}" class="${neutralCls}" title="${L.qr}">${icons.qr}</button>
+                      <button onclick="editUser('${id}')" class="${neutralCls}" title="${L.edit}">${icons.edit}</button>
+                      <button onclick="resetUserTraffic('${id}')" class="${neutralCls}" title="${L.reset}">${icons.reset}</button>
+                      <button onclick="togglePauseUser('${id}')" class="${pauseCls}" title="${u.isPaused ? L.resume : L.pauseT}">${u.isPaused ? icons.play : icons.pause}</button>
+                      <button onclick="deleteUser('${id}')" class="${delCls}" title="${L.del}">${icons.del}</button>
+                      </div>
+                      <input type="hidden" id="sync-${id}" value="${esc(rawSync)}">`;
 
-                  // Short UUID for display
-                  let shortUuid = u.id.substring(0, 8) + '...';
-
-                  tblHtml += `<div class="native-press bg-[var(--color-surface)] rounded-2xl border border-slate-200 dark:border-darkborder p-4 hover:shadow-md transition-shadow">
-                      <!-- Header: Name + Status + UUID -->
-                      <div class="flex items-center justify-between mb-2">
-                          <div class="flex items-center gap-2 min-w-0 flex-1">
-                              <span class="font-bold text-sm text-slate-800 dark:text-white truncate">${u.name}</span>
-                              ${u.proxyIpGeo ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-violet-50 dark:bg-violet-900/30 text-violet-600 dark:text-violet-300 font-semibold shrink-0">${u.proxyIpGeo.flag}</span>` : ''}
-                          </div>
-                          ${statusBadge}
-                      </div>
-                      <!-- UUID row -->
-                      <div class="flex items-center gap-1.5 mb-3">
-                          <span class="text-[10px] text-slate-400 font-mono">${shortUuid}</span>
-                          <button onclick="copyToClipboard('${u.id}')" class="text-slate-400 hover:text-primary transition-colors" title="${copyUuidTitle}">
-                              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-                          </button>
-                      </div>
-                      <!-- Badges -->
-                      <div class="flex flex-wrap gap-1 mb-3">
-                          ${u.isPaused && u.disabledReason ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-300">Auto-Disabled</span>` : ''}
-                          ${u.userMode ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300">${u.userMode === 'alpha' ? 'VLESS' : u.userMode === 'beta' ? 'Trojan' : 'Both'}</span>` : ''}
-                          ${u.userPorts ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-300">${u.userPorts}</span>` : ''}
-                           ${u.maxConfigs ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-300">${u.maxConfigs} cfgs</span>` : ''}
-                           ${u.connLimit ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-cyan-50 dark:bg-cyan-900/30 text-cyan-600 dark:text-cyan-300">${u.connLimit} conn</span>` : ''}
-                      </div>
-                      ${disableInfoHtml}
-                      <!-- Traffic Cards -->
-                      <div class="grid grid-cols-2 gap-3">
-                          <div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-2.5">
-                              <div class="text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-1">${totalLabel}</div>
-                              <div class="text-sm font-black text-slate-800 dark:text-white">${(userReqs/6000).toFixed(2)} <span class="text-[10px] font-semibold text-slate-400">GB</span></div>
-                              ${u.limitTotalReq ? `
-                              <div class="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden mt-1.5">
-                                  <div class="bg-gradient-to-r ${parseFloat(perT) > 85 ? 'from-red-500 to-rose-600' : parseFloat(perT) > 60 ? 'from-amber-500 to-orange-500' : 'from-emerald-500 to-teal-500'} h-full rounded-full" style="width: ${perT}"></div>
-                              </div>
-                              <div class="flex items-center justify-between mt-1">
-                                  <span class="text-[9px] text-slate-400">/ ${(u.limitTotalReq/6000).toFixed(2)} GB</span>
-                                  ${perT !== '-' ? `<span class="text-[9px] font-bold ${parseFloat(perT) > 85 ? 'text-red-500' : parseFloat(perT) > 60 ? 'text-amber-500' : 'text-emerald-500'}">${perT}</span>` : ''}
-                              </div>
-                              ` : '<div class="text-[9px] text-slate-400 mt-1">' + unlimitedTxt + '</div>'}
-                          </div>
-                          <div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-2.5">
-                              <div class="text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-1">${dailyLabel}</div>
-                              <div class="text-sm font-black text-slate-800 dark:text-white">${userDReqs} <span class="text-[10px] font-semibold text-slate-400">${rLabel}</span></div>
-                              ${u.limitDailyReq ? `
-                              <div class="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden mt-1.5">
-                                  <div class="bg-gradient-to-r ${parseFloat(perD) > 85 ? 'from-red-500 to-rose-600' : parseFloat(perD) > 60 ? 'from-amber-500 to-orange-500' : 'from-emerald-500 to-teal-500'} h-full rounded-full" style="width: ${perD}"></div>
-                              </div>
-                              <div class="flex items-center justify-between mt-1">
-                                  <span class="text-[9px] text-slate-400">/ ${(u.limitDailyReq/6000).toFixed(2)} GB</span>
-                                  ${perD !== '-' ? `<span class="text-[9px] font-bold ${parseFloat(perD) > 85 ? 'text-red-500' : parseFloat(perD) > 60 ? 'text-amber-500' : 'text-emerald-500'}">${perD}</span>` : ''}
-                              </div>
-                              ` : '<div class="text-[9px] text-slate-400 mt-1">' + unlimitedTxt + '</div>'}
-                          </div>
-                      </div>
-                      <!-- Expiry -->
-                      <div class="flex items-center justify-between mt-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-                          <span class="text-[10px] text-slate-400 flex items-center gap-1">
-                              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                              ${expTxt}
-                          </span>
-                      </div>
-                      <!-- Action Buttons -->
-                      <div class="flex items-center gap-1.5 mt-3">
-                          ${linkHtml}
-                          ${pauseBtnHtml}
-                          ${editBtnHtml}
-                          ${resetBtnHtml}
-                          ${deleteBtnHtml}
-                      </div>
-                      <input type="hidden" id="sync-${u.id}" value="${rawSync}">
-                  `;
-                  tblHtml += '</div>';
+                  tblHtml += `<tr class="border-t border-slate-200 dark:border-slate-700/60 hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                      <td class="${tdCls}"><input type="checkbox" class="u-chk" data-id="${id}"></td>
+                      <td class="${tdCls}">${userCell}</td>
+                      <td class="${tdCls}">${volCell}</td>
+                      <td class="${tdCls}">${timeCell}</td>
+                      <td class="${tdCls}">${reqCell}</td>
+                      <td class="${tdCls}">${devCell}</td>
+                      <td class="${tdCls}">${stCell}</td>
+                      <td class="${tdCls}">${actCell}</td>
+                  </tr>`;
               });
-              tbl.innerHTML = tblHtml;
+              tbl.innerHTML = `<table class="w-full text-sm" style="min-width:820px">
+                  <thead class="bg-slate-50 dark:bg-slate-800/60"><tr>
+                      <th class="${thCls}" style="width:36px"><input type="checkbox" title="${L.all}" onchange="document.querySelectorAll('#tbl-users .u-chk').forEach(c => c.checked = this.checked)"></th>
+                      <th class="${thCls}">${L.user} (${nf(users.length, 0)})</th>
+                      <th class="${thCls}">${L.vol}</th>
+                      <th class="${thCls}">${L.time}</th>
+                      <th class="${thCls}">${L.req}</th>
+                      <th class="${thCls}">${L.dev}</th>
+                      <th class="${thCls}">${L.st}</th>
+                      <th class="${thCls}">${L.act}</th>
+                  </tr></thead>
+                  <tbody>${tblHtml}</tbody></table>`;
               applyLang();
           }
 
@@ -5221,9 +5150,3 @@ function buildPortCheckboxes(wrapId, selectedPorts) {
 </script>
 </body>
 </html>
-
-
-
-
-
-
