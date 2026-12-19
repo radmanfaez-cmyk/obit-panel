@@ -1,5 +1,5 @@
 /*
- * Project Nahan - System Configuration & State Management
+ * Project øbit - System Configuration & State Management
  */
 
 export const CURRENT_VERSION = "3.1.0";
@@ -40,6 +40,8 @@ export const SYSTEM_DEFAULTS = {
     githubRepo: "itsyebekhe/nahan",
     nameStrategy: "default",
     namePrefix: "Core",
+    customSubNameEnabled: false,
+    customSubNameTemplate: "",
     tgBotLang: "fa",
     users: [],
     subUserAgent: "",
