@@ -1,5 +1,5 @@
 /*
- * Project Nahan - Unified Proxy Transformer & Subscription Models
+ * Project øbit - Unified Proxy Transformer & Subscription Models
  */
 
 import { state, usageTotalBytes, limitReqToBytes, getTransportParams } from "../config.js";
@@ -239,9 +239,9 @@ export function calcEffectiveIps(ips, maxCfg, effectiveMode, effectivePorts, pip
     return ips.slice(0, neededIps);
 }
 
-export function getConfigName(type, profileName, port, hostName, ip, proxyIp = null, configIndex = 0, ipName = "", isDirect = false) {
+export function getConfigName(type, profileName, port, hostName, ip, proxyIp = null, configIndex = 0, ipName = "", isDirect = false, strategyOverride = null) {
     const prefix = state.sysConfig.namePrefix || "Core";
-    const strategy = state.sysConfig.nameStrategy || "default";
+    const strategy = strategyOverride || state.sysConfig.nameStrategy || "default";
     const cleanName = profileName === "Default" ? "" : `-${profileName}`;
     const typeLab = type === "alpha" ? "V" : "T";
 
@@ -275,6 +275,55 @@ export function getConfigName(type, profileName, port, hostName, ip, proxyIp = n
     if (strategy === "prefix-user-port") return `${prefix}${cleanName}-${port}`;
     if (strategy === "ip") return ip || "unknown";
     return `${typeLab}-Core-${port}${cleanName}`;
+}
+
+
+export async function getSubscriptionName(hostName, targetSub = null) {
+    try {
+        const template = String(state.sysConfig.customSubNameTemplate || "").trim();
+        if (!state.sysConfig.customSubNameEnabled || !template) return null;
+
+        const profiles = getAllProfiles(targetSub);
+        const profile = profiles[0];
+        if (!profile) return null;
+
+        const profileHosts = getProfileHostNames(hostName, profile);
+        const selectedHost = profileHosts[0] || hostName;
+        const ipEntries = getCleanIpsWithNames(selectedHost, profile.cleanIp);
+        const firstIp = ipEntries[0]?.ip || selectedHost;
+        const firstIpName = ipEntries[0]?.name || "";
+        const proxyIps = getEffectivePips(profile);
+        const selectedProxyIp = proxyIps[0] || null;
+
+        await preloadIpFlags([firstIp], selectedProxyIp ? [selectedProxyIp] : []);
+
+        const ports = profile.userPorts
+            ? profile.userPorts.split(",").map((s) => s.trim()).filter(Boolean)
+            : state.sysConfig.socketPorts
+                ? state.sysConfig.socketPorts.split(",").map((s) => s.trim()).filter(Boolean)
+                : ["443"];
+        const mode = profile.userMode || state.sysConfig.mode;
+        const type = mode === "beta" ? "beta" : "alpha";
+
+        const title = template.includes("{") && template.includes("}")
+            ? getConfigName(
+                type,
+                profile.name || "Default",
+                ports[0] || "443",
+                selectedHost,
+                firstIp,
+                selectedProxyIp,
+                0,
+                firstIpName,
+                false,
+                template,
+            )
+            : template;
+
+        return String(title || "").replace(/\s+/g, " ").trim().slice(0, 180) || null;
+    } catch (e) {
+        return null;
+    }
 }
 
 export function parseSegRangeList(s, maxItems) {
