@@ -1,5 +1,5 @@
 /*
- * Project Nahan (نهان) - IoT Device Telemetry Gateway
+ * Project obit (او بیت) - IoT Device Telemetry Gateway
  * Modular High-Performance Cloudflare Worker
  */
 
@@ -38,6 +38,7 @@ import {
 } from "./src/subs/generators.js";
 import { getPortalHtml } from "./src/portalHtml.js";
 import { getSubscriptionHtml } from "./src/subscriptionHtml.js";
+import { getSubscriptionName } from "./src/subs/transformers.js";
 
 function resolveSubscriptionTarget(reqPath, routeBase, url, sysConfig) {
     let targetSub = url.searchParams.get("sub") || url.searchParams.get("user") || url.searchParams.get("token") || url.searchParams.get("id");
@@ -514,6 +515,14 @@ export default {
                     }
 
                     const subParam = targetUser?.name || targetSub;
+                    const customSubTitle = await getSubscriptionName(clientHost, subParam);
+                    if (customSubTitle) {
+                        const encodedSubTitle = encodeURIComponent(customSubTitle).replace(/[!'()*]/g, (char) =>
+                            `%${char.charCodeAt(0).toString(16).toUpperCase()}`,
+                        );
+                        resHeaders.set("Profile-Title", `base64:${safeBtoa(customSubTitle)}`);
+                        resHeaders.set("Content-Disposition", `inline; filename*=UTF-8''${encodedSubTitle}`);
+                    }
 
                     if (isClashYaml) {
                         resHeaders.set("Content-Type", "text/yaml; charset=utf-8");
