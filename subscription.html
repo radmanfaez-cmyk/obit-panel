@@ -132,6 +132,20 @@
             --dither-dot-color: rgba(59, 130, 246, 0.18);
         }
 
+        /* Keep interface icons correctly sized even when utility CSS is unavailable. */
+        svg {
+            display: block;
+            width: 1rem;
+            height: 1rem;
+            max-width: 100%;
+            flex: 0 0 auto;
+        }
+        svg[class~="w-3.5"], svg[class~="h-3.5"] { width: 0.875rem; height: 0.875rem; }
+        svg[class~="w-4"], svg[class~="h-4"] { width: 1rem; height: 1rem; }
+        svg[class~="w-5"], svg[class~="h-5"] { width: 1.25rem; height: 1.25rem; }
+        svg[class~="w-8"], svg[class~="h-8"] { width: 2rem; height: 2rem; }
+        #qr-img { display: block; width: 12rem; height: 12rem; max-width: 100%; object-fit: contain; }
+
         body {
             font-family: 'Open Sans', 'Vazirmatn', sans-serif;
             background: var(--bg-primary);
@@ -333,11 +347,11 @@
         </div>
 
         <div class="flex gap-2">
-            <button onclick="toggleTheme()" id="theme-toggle" class="btn-secondary px-3 py-1.5 text-xs font-bold transition-all flex items-center gap-1.5" title="Toggle Theme" data-i18n-title="toggleTheme" aria-label="Toggle Theme" data-i18n-aria="toggleTheme">
+            <button type="button" onclick="toggleTheme()" id="theme-toggle" class="btn-secondary px-3 py-1.5 text-xs font-bold transition-all flex items-center gap-1.5" title="Toggle Theme" data-i18n-title="toggleTheme" aria-label="Toggle Theme" data-i18n-aria="toggleTheme">
                 <span id="theme-icon">☀️</span>
                 <span id="theme-label" class="hidden sm:inline">Theme</span>
             </button>
-            <button onclick="toggleLang()" id="lang-toggle" class="btn-secondary px-3 py-1.5 text-xs font-bold transition-all flex items-center gap-1.5" title="Toggle Language" data-i18n-title="toggleLanguage" aria-label="Toggle Language" data-i18n-aria="toggleLanguage">
+            <button type="button" onclick="toggleLang()" id="lang-toggle" class="btn-secondary px-3 py-1.5 text-xs font-bold transition-all flex items-center gap-1.5" title="Toggle Language" data-i18n-title="toggleLanguage" aria-label="Toggle Language" data-i18n-aria="toggleLanguage">
                 <span id="lang-icon">🇺🇸</span>
                 <span id="lang-label">EN</span>
             </button>
@@ -727,25 +741,30 @@
 
         function applyTheme() {
             const root = document.documentElement;
+            const themeIcon = document.getElementById('theme-icon');
             const themeLabel = document.getElementById('theme-label');
-            if (isDark) {
-                root.classList.add('dark');
-                document.getElementById('theme-icon').textContent = '☀️';
-                if (themeLabel) themeLabel.textContent = currentLang === 'fa' ? 'روشن' : 'Light';
-            } else {
-                root.classList.remove('dark');
-                document.getElementById('theme-icon').textContent = '🌙';
-                if (themeLabel) themeLabel.textContent = currentLang === 'fa' ? 'تاریک' : 'Dark';
+            if (!root) return;
+
+            root.classList.toggle('dark', Boolean(isDark));
+            if (themeIcon) themeIcon.textContent = isDark ? '☀️' : '🌙';
+            if (themeLabel) {
+                const t = I18N[currentLang] || I18N.en;
+                themeLabel.textContent = isDark ? t.themeLight : t.themeDark;
             }
-            try { localStorage.setItem('sub-theme', isDark ? 'dark' : 'light'); } catch(e) {}
+            const themeButton = document.getElementById('theme-toggle');
+            if (themeButton) {
+                themeButton.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+                themeButton.setAttribute('title', (I18N[currentLang] || I18N.en).toggleTheme);
+            }
+            try { localStorage.setItem('sub-theme', isDark ? 'dark' : 'light'); } catch (e) {}
         }
 
         function applyLang() {
-            const t = I18N[currentLang];
+            const t = I18N[currentLang] || I18N.en;
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
-                // Do not overwrite a live IP address with the initial loading label.
-                if (el.id === 'client-ip' && el.textContent.trim() !== 'Detecting...' && el.textContent.trim() !== 'در حال شناسایی...') return;
+                if (el.id === 'client-ip' &&
+                    !['Detecting...', 'در حال شناسایی...'].includes(el.textContent.trim())) return;
                 if (Object.prototype.hasOwnProperty.call(t, key)) el.textContent = t[key];
             });
             document.querySelectorAll('[data-i18n-title]').forEach(el => {
@@ -760,36 +779,39 @@
                 const key = el.getAttribute('data-i18n-alt');
                 if (Object.prototype.hasOwnProperty.call(t, key)) el.setAttribute('alt', t[key]);
             });
-            const themeLabel = document.getElementById('theme-label');
-            if (themeLabel) themeLabel.textContent = isDark ? t.themeLight : t.themeDark;
-            if (currentLang === 'fa') {
-                document.documentElement.setAttribute('dir', 'rtl');
-                document.documentElement.setAttribute('lang', 'fa');
-                document.getElementById('lang-icon').textContent = '🇮🇷';
-                document.getElementById('lang-label').textContent = 'FA';
-            } else {
-                document.documentElement.setAttribute('dir', 'ltr');
-                document.documentElement.setAttribute('lang', 'en');
-                document.getElementById('lang-icon').textContent = '🇺🇸';
-                document.getElementById('lang-label').textContent = 'EN';
+
+            const isPersian = currentLang === 'fa';
+            document.documentElement.setAttribute('dir', isPersian ? 'rtl' : 'ltr');
+            document.documentElement.setAttribute('lang', isPersian ? 'fa' : 'en');
+            const langIcon = document.getElementById('lang-icon');
+            const langLabel = document.getElementById('lang-label');
+            const langButton = document.getElementById('lang-toggle');
+            if (langIcon) langIcon.textContent = isPersian ? '🇮🇷' : '🇺🇸';
+            if (langLabel) langLabel.textContent = isPersian ? 'FA' : 'EN';
+            if (langButton) {
+                langButton.setAttribute('aria-pressed', isPersian ? 'true' : 'false');
+                langButton.setAttribute('title', t.toggleLanguage);
             }
-            initStatusBadge();
-            const unlimitedText = currentLang === 'fa' ? 'نامحدود' : 'Unlimited';
+
+            const unlimitedText = isPersian ? 'نامحدود' : 'Unlimited';
             document.querySelectorAll('main span, main p').forEach(el => {
-                if (el.children.length === 0 && el.textContent.trim() === 'Unlimited') el.textContent = unlimitedText;
+                if (el.children.length === 0 && ['Unlimited', 'نامحدود'].includes(el.textContent.trim())) {
+                    el.textContent = unlimitedText;
+                }
             });
-            try { localStorage.setItem('sub-lang', currentLang); } catch(e) {}
+            initStatusBadge();
+            try { localStorage.setItem('sub-lang', currentLang); } catch (e) {}
+            applyTheme();
         }
 
         function toggleTheme() {
-            isDark = !isDark;
+            isDark = !document.documentElement.classList.contains('dark');
             applyTheme();
         }
 
         function toggleLang() {
             currentLang = currentLang === 'en' ? 'fa' : 'en';
             applyLang();
-            applyTheme();
         }
 
         function initStatusBadge() {
@@ -1027,18 +1049,17 @@
         (function init() {
             try {
                 const savedTheme = localStorage.getItem('sub-theme');
-                if (savedTheme) isDark = savedTheme === 'dark';
-            } catch(e) {}
+                if (savedTheme === 'dark' || savedTheme === 'light') isDark = savedTheme === 'dark';
+            } catch (e) {}
             try {
                 const savedLang = localStorage.getItem('sub-lang');
-                if (savedLang && I18N[savedLang]) currentLang = savedLang;
-            } catch(e) {}
-            applyTheme();
-            applyLang();
+                if (savedLang === 'fa' || savedLang === 'en') currentLang = savedLang;
+            } catch (e) {}
 
+            applyLang();
+            applyTheme();
             const normalLink = resolveSubscriptionUrl();
             setupInputs(normalLink, '__USER_NAME__');
-
             hydrateFromApi();
         })();
     </script>
