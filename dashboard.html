@@ -1189,6 +1189,33 @@ proxyip.cmliussss.net" class="w-full px-4 py-3 rounded-xl border border-slate-20
                                               <p class="text-[11px] text-slate-400 mt-1" data-i18n="html_desc_prefix_note">This prefix is injected where the <code class="bg-slate-100 dark:bg-slate-800/80 px-1 py-0.5 rounded text-rose-500 font-mono">{PREFIX}</code> tag is used in your naming strategy.</p>
                                           </div>
                                        </div>
+                                       <div class="rounded-2xl border border-slate-200 dark:border-darkborder p-4 space-y-3">
+                                          <label class="flex items-center gap-3 cursor-pointer">
+                                              <input type="checkbox" id="cfg-custom-sub-name-enabled" class="w-4 h-4 rounded text-primary focus:ring-primary">
+                                              <span class="text-sm font-bold text-slate-700 dark:text-slate-200" data-i18n="lbl_custom_sub_name">Custom Subscription Name</span>
+                                          </label>
+                                          <p class="text-[11px] text-slate-400 dark:text-slate-500 leading-relaxed" data-i18n="desc_custom_sub_name">Set one global subscription title template. Values are resolved for each subscriber.</p>
+                                          <div id="custom-sub-name-wrap" class="space-y-2">
+                                              <label class="block text-xs font-bold text-slate-600 dark:text-slate-300" data-i18n="lbl_custom_sub_name_template">Subscription Name Template</label>
+                                              <input type="text" id="cfg-custom-sub-name-template" placeholder="{FLAG} {COUNTRY} - {USER}" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-darkborder bg-slate-50 dark:bg-slate-800 focus:border-primary outline-none text-sm">
+                                              <div class="flex flex-wrap gap-1 text-[11px]">
+                                                  <button type="button" class="sub-name-tag-btn bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded text-primary">{FLAG}</button>
+                                                  <button type="button" class="sub-name-tag-btn bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded text-primary">{COUNTRY}</button>
+                                                  <button type="button" class="sub-name-tag-btn bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded text-primary">{CITY}</button>
+                                                  <button type="button" class="sub-name-tag-btn bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded text-primary">{ISP}</button>
+                                                  <button type="button" class="sub-name-tag-btn bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded text-primary">{PROTOCOL}</button>
+                                                  <button type="button" class="sub-name-tag-btn bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded text-primary">{USER}</button>
+                                                  <button type="button" class="sub-name-tag-btn bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded text-primary">{PORT}</button>
+                                                  <button type="button" class="sub-name-tag-btn bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded text-primary">{PREFIX}</button>
+                                                  <button type="button" class="sub-name-tag-btn bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded text-primary">{IP}</button>
+                                                  <button type="button" class="sub-name-tag-btn bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded text-primary">{IP_NAME}</button>
+                                                  <button type="button" class="sub-name-tag-btn bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded text-primary">{HOST}</button>
+                                                  <button type="button" class="sub-name-tag-btn bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded text-primary">{DATE}</button>
+                                                  <button type="button" class="sub-name-tag-btn bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded text-primary">{INDEX}</button>
+                                                  <button type="button" class="sub-name-tag-btn bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded text-primary">{WORKER}</button>
+                                              </div>
+                                          </div>
+                                       </div>
                                        <div class="border-t border-slate-100 dark:border-darkborder pt-4">
                                           <div class="flex items-center justify-between mb-3">
                                               <div>
@@ -2308,7 +2335,9 @@ proxyip.cmliussss.net" class="w-full px-4 py-3 rounded-xl border border-slate-20
                     lbl_auto_update: "Auto-Update", desc_auto_update: "Automatically deploy when a new version is detected",
                     lbl_auto_update_format: "Update Format", format_normal_label: "Normal", format_obfuscated_label: "Obfuscated",
                     desc_format_normal: "Standard _worker.js", desc_format_obfuscated: "XOR byte-shifting",
-                    lbl_prefix: "Custom Name Prefix", html_desc_prefix_note: "This prefix is injected where the <code class='bg-slate-100 dark:bg-slate-800/80 px-1 py-0.5 rounded text-rose-500 font-mono'>{PREFIX}</code> tag is used in your naming strategy.", lbl_clean_ips: "Clean IPs", lbl_proxy_ips: "Proxy IPs", lbl_assigned_nodes: "Assigned Nodes",
+                    lbl_prefix: "Custom Name Prefix", html_desc_prefix_note: "This prefix is injected where the <code class='bg-slate-100 dark:bg-slate-800/80 px-1 py-0.5 rounded text-rose-500 font-mono'>{PREFIX}</code> tag is used in your naming strategy.",
+                    lbl_custom_sub_name: "Custom Subscription Name", desc_custom_sub_name: "Use one global template; placeholders are resolved separately for each subscriber. Node-specific placeholders use that subscriber’s first generated node.", lbl_custom_sub_name_template: "Subscription Name Template",
+                    lbl_clean_ips: "Clean IPs", lbl_proxy_ips: "Proxy IPs", lbl_assigned_nodes: "Assigned Nodes",
                     lbl_protocol_mode: "Protocol Mode", lbl_max_configs: "Max Configs",
                     desc_assigned_nodes: "Custom Nodes (comma/newline, empty = all nodes)",
                     desc_nat64_user: "Optional. Converts IPv4 Proxy IPs to NAT64 IPv6 addresses.",
@@ -2392,6 +2421,7 @@ proxyip.cmliussss.net" class="w-full px-4 py-3 rounded-xl border border-slate-20
                   metrics_live: "وضعیت زنده مصرف اتصالات و پردازش", no_metrics: "هنوز داده‌ای از تراکنش و اتصالات فعال ثبت نشده است.", run_diagnostics: "⚡ اجرای عیب‌یابی شبکه",
                   target_node: "هدف گره شبکه", response: "مدت زمان تاخیر پاسخگویی", status: "وضعیت گره", local_port: "درگاه محلی",
                   lbl_doh: "تحلیل‌گر تخصصی آدرس‌یابی عددی", lbl_strategy: "روش نام‌گذاری کانفیگ‌ها", lbl_prefix: "پیشوند نام کانفیگ‌ها", html_desc_prefix_note: "این پیشوند در هر جایی از طرح نام‌گذاری که متغیر <code class='bg-slate-100 dark:bg-slate-800/80 px-1 py-0.5 rounded text-rose-500 font-mono'>{PREFIX}</code> قرار داشته باشد جایگزین می‌شود.",
+                  lbl_custom_sub_name: "نام سفارشی اشتراک", desc_custom_sub_name: "یک قالب سراسری برای همه اشتراک‌ها تعیین کنید؛ مقادیر برای هر مشترک جداگانه جایگزین می‌شوند. متغیرهای وابسته به نود بر اساس اولین نود تولیدشده برای همان مشترک هستند.", lbl_custom_sub_name_template: "قالب نام اشتراک",
                     
                   slave_title: "سایر نودهای موازی", slave_desc: "آدرس دامنه سایر ورکرها را وارد نمایید (هر خط یک آدرس). نود اصلی تنظیمات و مشترکین را به صورت خودکار با آن‌ها هماهنگ می‌کند!",
                   force_sync: "همگام‌سازی اجباری نودها", limit_total: "محدودیت تعداد کل درخواست‌ها (GB)  (برای نامحدود خالی بگذارید)", limit_daily: "محدودیت درخواست‌های روزانه (GB)  (برای نامحدود خالی بگذارید)",
@@ -3501,6 +3531,10 @@ proxyip.cmliussss.net" class="w-full px-4 py-3 rounded-xl border border-slate-20
                       document.getElementById('cfg-github-repo').value = conf.githubRepo || 'itsyebekhe/nahan';
                       document.getElementById('cfg-name-strategy').value = conf.nameStrategy || 'default';
                       document.getElementById('cfg-name-prefix').value = conf.namePrefix || 'Core';
+                      document.getElementById('cfg-custom-sub-name-enabled').checked = conf.customSubNameEnabled || false;
+                      document.getElementById('cfg-custom-sub-name-template').value = conf.customSubNameTemplate || '';
+                      document.getElementById('cfg-custom-sub-name-template').disabled = !conf.customSubNameEnabled;
+                      document.getElementById('custom-sub-name-wrap').classList.toggle('opacity-50', !conf.customSubNameEnabled);
                       document.getElementById('cfg-sub-ua').value = conf.subUserAgent || '';
                       document.getElementById('cfg-custom-panel-url').value = conf.customPanelUrl || '';
                       renderFakeConfigs(conf.fakeConfigs || [
@@ -3517,14 +3551,23 @@ proxyip.cmliussss.net" class="w-full px-4 py-3 rounded-xl border border-slate-20
                       try { checkUpdate(); } catch(ue) { console.error(ue); }
                        if (!silent) switchTab('overview');
 
-                      ['cfg-proto','cfg-port','cfg-fp','cfg-ips','cfg-path', 'cfg-relay', 'cfg-custom-routing', 'cfg-name-strategy', 'cfg-name-prefix', 'cfg-sub-ua', 'cfg-custom-panel-url'].forEach(id => {
+                      ['cfg-proto','cfg-port','cfg-fp','cfg-ips','cfg-path', 'cfg-relay', 'cfg-custom-routing', 'cfg-name-strategy', 'cfg-name-prefix', 'cfg-custom-sub-name-template', 'cfg-sub-ua', 'cfg-custom-panel-url'].forEach(id => {
                           const el = document.getElementById(id);
                           if(el) { el.addEventListener('input', updateUI); el.addEventListener('change', updateUI); }
                       });
-                      ['cfg-ech','cfg-tfo'].forEach(id => {
+                      ['cfg-ech','cfg-tfo','cfg-custom-sub-name-enabled'].forEach(id => {
                           const el = document.getElementById(id);
                           if(el) el.addEventListener('change', updateUI);
                       });
+                      const customSubNameEnabled = document.getElementById('cfg-custom-sub-name-enabled');
+                      if (customSubNameEnabled) {
+                          customSubNameEnabled.addEventListener('change', () => {
+                              const wrap = document.getElementById('custom-sub-name-wrap');
+                              const input = document.getElementById('cfg-custom-sub-name-template');
+                              if (wrap) wrap.classList.toggle('opacity-50', !customSubNameEnabled.checked);
+                              if (input) input.disabled = !customSubNameEnabled.checked;
+                          });
+                      }
                       const autoUpdateEl = document.getElementById('cfg-auto-update');
                       if (autoUpdateEl) {
                           autoUpdateEl.addEventListener('change', () => {
@@ -3623,6 +3666,8 @@ proxyip.cmliussss.net" class="w-full px-4 py-3 rounded-xl border border-slate-20
                                             customPanelUrl: el('cfg-custom-panel-url').value,
                                             nameStrategy: el('cfg-name-strategy').value,
                                             namePrefix: el('cfg-name-prefix').value,
+                                            customSubNameEnabled: el('cfg-custom-sub-name-enabled').checked,
+                                            customSubNameTemplate: el('cfg-custom-sub-name-template').value.trim(),
                                             fakeConfigs: getFakeConfigsFromUI(),
                                             slaveNodes: '',
                                             linkedPanels: (window.nahanConfig && Array.isArray(window.nahanConfig.linkedPanels)) ? window.nahanConfig.linkedPanels : []
@@ -5145,6 +5190,22 @@ function buildPortCheckboxes(wrapId, selectedPorts) {
                   strategyInput.focus();
                   const newPos = startPos + tag.length;
                   strategyInput.setSelectionRange(newPos, newPos);
+              });
+          });
+      }
+
+      const subNameInput = document.getElementById('cfg-custom-sub-name-template');
+      if (subNameInput) {
+          document.querySelectorAll('.sub-name-tag-btn').forEach(btn => {
+              btn.addEventListener('click', () => {
+                  const tag = btn.textContent.trim();
+                  const startPos = subNameInput.selectionStart;
+                  const endPos = subNameInput.selectionEnd;
+                  subNameInput.value = subNameInput.value.substring(0, startPos) + tag + subNameInput.value.substring(endPos);
+                  subNameInput.focus();
+                  const newPos = startPos + tag.length;
+                  subNameInput.setSelectionRange(newPos, newPos);
+                  subNameInput.dispatchEvent(new Event('input', { bubbles: true }));
               });
           });
       }
