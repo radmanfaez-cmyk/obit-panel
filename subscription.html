@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>__USER_NAME__ - øbit Subscriber</title>
+    <title>__USER_NAME__ - Subscriber Portal</title>
     <!-- Dithered Design System Typography: Space Grotesk (display), Open Sans (body), IBM Plex Mono (code/mono), Vazirmatn (fa) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/gh/itsyebekhe/øbit@main/tailwindcss.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/itsyebekhe/nahan@main/tailwindcss.js"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -132,20 +132,6 @@
             --dither-dot-color: rgba(59, 130, 246, 0.18);
         }
 
-        /* Keep interface icons correctly sized even when utility CSS is unavailable. */
-        svg {
-            display: block;
-            width: 1rem;
-            height: 1rem;
-            max-width: 100%;
-            flex: 0 0 auto;
-        }
-        svg[class~="w-3.5"], svg[class~="h-3.5"] { width: 0.875rem; height: 0.875rem; }
-        svg[class~="w-4"], svg[class~="h-4"] { width: 1rem; height: 1rem; }
-        svg[class~="w-5"], svg[class~="h-5"] { width: 1.25rem; height: 1.25rem; }
-        svg[class~="w-8"], svg[class~="h-8"] { width: 2rem; height: 2rem; }
-        #qr-img { display: block; width: 12rem; height: 12rem; max-width: 100%; object-fit: contain; }
-
         body {
             font-family: 'Open Sans', 'Vazirmatn', sans-serif;
             background: var(--bg-primary);
@@ -163,28 +149,9 @@
             font-family: 'IBM Plex Mono', monospace;
         }
 
-        [lang="fa"] body,
-        [lang="fa"] body button,
-        [lang="fa"] body input,
-        [lang="fa"] body h1,
-        [lang="fa"] body h2,
-        [lang="fa"] body h3,
-        [lang="fa"] body h4,
-        [lang="fa"] body .font-display {
+        [lang="fa"] body {
             font-family: 'Vazirmatn', sans-serif;
         }
-
-        [dir="rtl"] body { text-align: right; }
-        [dir="rtl"] .text-left { text-align: right; }
-        [dir="rtl"] .text-right { text-align: left; }
-        [dir="rtl"] #toast { direction: rtl; }
-        [dir="rtl"] #qr-modal .absolute.right-4 { right: auto; left: 1rem; }
-        [dir="rtl"] input,
-        [dir="rtl"] textarea { text-align: right; }
-        [dir="rtl"] input.font-mono,
-        [dir="rtl"] #client-ip,
-        [dir="rtl"] #qr-text,
-        [dir="rtl"] [dir="ltr"] input { direction: ltr; text-align: left; }
 
         /* Dithered Dot Matrix Patterns */
         .dither-bg {
@@ -337,21 +304,21 @@
     <!-- Top Bar: Brand & Language/Theme Controls -->
     <header class="w-full max-w-6xl flex justify-between items-center mb-6 z-10 relative">
         <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-[4px] bg-primary text-white flex items-center justify-center font-display font-bold text-lg shadow-sm" aria-label="øbit">
-                ø
+            <div class="w-9 h-9 rounded-[4px] bg-primary text-white flex items-center justify-center font-display font-bold text-lg shadow-sm">
+                N
             </div>
             <div>
-                <span class="font-display font-bold text-base tracking-tight" style="color: var(--text-primary);">øbit</span>
-                <span class="ms-2 px-2 py-0.5 rounded-[4px] text-[10px] font-mono font-semibold" style="background: var(--accent-light); border: 1px solid var(--accent-border); color: var(--accent);" data-i18n="subscriber">SUBSCRIBER</span>
+                <span class="font-display font-bold text-base tracking-tight" style="color: var(--text-primary);">NAHAN</span>
+                <span class="ms-2 px-2 py-0.5 rounded-[4px] text-[10px] font-mono font-semibold" style="background: var(--accent-light); border: 1px solid var(--accent-border); color: var(--accent);">SUBSCRIBER</span>
             </div>
         </div>
 
         <div class="flex gap-2">
-            <button type="button" onclick="toggleTheme()" id="theme-toggle" class="btn-secondary px-3 py-1.5 text-xs font-bold transition-all flex items-center gap-1.5" title="Toggle Theme" data-i18n-title="toggleTheme" aria-label="Toggle Theme" data-i18n-aria="toggleTheme">
+            <button onclick="toggleTheme()" id="theme-toggle" class="btn-secondary px-3 py-1.5 text-xs font-bold transition-all flex items-center gap-1.5" title="Toggle Theme" aria-label="Toggle Theme">
                 <span id="theme-icon">☀️</span>
                 <span id="theme-label" class="hidden sm:inline">Theme</span>
             </button>
-            <button type="button" onclick="toggleLang()" id="lang-toggle" class="btn-secondary px-3 py-1.5 text-xs font-bold transition-all flex items-center gap-1.5" title="Toggle Language" data-i18n-title="toggleLanguage" aria-label="Toggle Language" data-i18n-aria="toggleLanguage">
+            <button onclick="toggleLang()" id="lang-toggle" class="btn-secondary px-3 py-1.5 text-xs font-bold transition-all flex items-center gap-1.5" title="Toggle Language" aria-label="Toggle Language">
                 <span id="lang-icon">🇺🇸</span>
                 <span id="lang-label">EN</span>
             </button>
@@ -389,8 +356,8 @@
                 </div>
                 <div class="mt-5 pt-4 border-t" style="border-color: var(--border-inner);">
                     <div class="flex justify-between items-center">
-                        <span class="text-xs font-bold text-secondary" data-i18n="connectionIp">Connection IP</span>
-                        <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded-[4px]" style="background: var(--bg-card-inner); border: 1px solid var(--border-inner); color: var(--text-primary);" id="client-ip" data-i18n="detecting">Detecting...</span>
+                        <span class="text-xs font-bold text-secondary">Connection IP</span>
+                        <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded-[4px]" style="background: var(--bg-card-inner); border: 1px solid var(--border-inner); color: var(--text-primary);" id="client-ip">Detecting...</span>
                     </div>
                 </div>
             </div>
@@ -399,12 +366,12 @@
             <div class="bento-card p-6 relative overflow-hidden" style="background: linear-gradient(135deg, var(--bg-card) 0%, var(--accent-light) 100%);">
                 <h3 class="text-sm font-display font-bold flex items-center gap-2 mb-2" style="color: var(--text-primary);">
                     <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-                    <span data-i18n="helpSupport">Help &amp; Support</span>
+                    Help & Support
                 </h3>
-                <p class="text-xs text-secondary mb-4 leading-relaxed" data-i18n="supportDesc">Having trouble connecting? Keep your clients updated or contact support for assistance.</p>
+                <p class="text-xs text-secondary mb-4 leading-relaxed">Having trouble connecting? Keep your clients updated or contact support for assistance.</p>
                 <a href="https://t.me/+mx5EmkbHzm41Y2Q5" target="_blank" rel="noopener noreferrer" class="btn-primary w-full py-2.5 text-xs font-bold flex items-center justify-center gap-2">
                     <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.19-.08-.05-.19-.02-.27 0-.12.03-1.98 1.26-5.59 3.7-.53.36-1.01.54-1.44.53-.47-.01-1.38-.27-2.05-.49-.83-.27-1.49-.42-1.44-.88.03-.24.36-.48.98-.74 3.84-1.67 6.4-2.78 7.68-3.32 3.64-1.52 4.4-1.79 4.9-1.8.11 0 .36.03.49.14.11.09.14.22.15.34-.01.07-.01.16-.02.26z"/></svg>
-                    <span data-i18n="telegramSupport">Telegram Support</span>
+                    Telegram Support
                 </a>
             </div>
         </aside>
@@ -462,18 +429,18 @@
                     <div class="relative z-10">
                         <h3 class="text-sm font-display font-bold mb-2 flex items-center gap-2" style="color: var(--text-primary);">
                             <span data-i18n="universalLink">Universal Auto-Detecting Link</span>
-                            <span class="px-2 py-0.5 rounded-[4px] text-[9px] font-mono uppercase tracking-wider font-bold" style="background: var(--color-primary); color: white;" data-i18n="recommended">Recommended</span>
+                            <span class="px-2 py-0.5 rounded-[4px] text-[9px] font-mono uppercase tracking-wider font-bold" style="background: var(--color-primary); color: white;">Recommended</span>
                         </h3>
                         <p class="text-xs text-secondary mb-4 leading-relaxed" data-i18n="universalDesc">This URL automatically detects your client and delivers the optimal format.</p>
                         
                         <div class="flex flex-col sm:flex-row gap-2 w-full" dir="ltr">
-                            <input type="text" id="link-normal" value="__SYNC_NORMAL__" readonly class="input-field flex-1 px-3 py-2.5 text-xs font-mono w-full" aria-label="Universal subscription link" data-i18n-aria="universalLinkAria">
+                            <input type="text" id="link-normal" value="__SYNC_NORMAL__" readonly class="input-field flex-1 px-3 py-2.5 text-xs font-mono w-full" aria-label="Universal subscription link">
                             <div class="flex gap-2">
                                 <button onclick="copyLink('link-normal')" class="btn-primary px-4 py-2.5 text-xs font-bold shrink-0 flex justify-center items-center gap-1.5">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
                                     <span data-i18n="copy">Copy</span>
                                 </button>
-                                <button onclick="showQRModal('__SYNC_NORMAL__')" class="btn-secondary px-3 py-2.5 text-xs font-bold shrink-0 flex items-center justify-center" title="Show QR Code" data-i18n-title="showQr" aria-label="Show QR Code" data-i18n-aria="showQr">
+                                <button onclick="showQRModal('__SYNC_NORMAL__')" class="btn-secondary px-3 py-2.5 text-xs font-bold shrink-0 flex items-center justify-center" title="Show QR Code" aria-label="Show QR Code">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm14 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
                                 </button>
                             </div>
@@ -493,15 +460,15 @@
                             <!-- Raw -->
                             <div class="p-3 rounded-[4px] border border-inner space-y-2 bg-black/[0.02] dark:bg-white/[0.02]">
                                 <div class="flex justify-between items-center" dir="ltr">
-                                    <span class="text-xs font-bold text-left" dir="ltr" style="color: var(--text-primary);" data-i18n="rawConfigs">Raw Configs (Text/URI)</span>
+                                    <span class="text-xs font-bold text-left" dir="ltr" style="color: var(--text-primary);">Raw Configs (Text/URI)</span>
                                     <span class="text-[9px] font-mono uppercase tracking-wider font-bold px-1.5 py-0.5 rounded-[4px]" style="background: rgba(59, 130, 246, 0.15); color: #3B82F6;">RAW</span>
                                 </div>
                                 <div class="flex gap-1.5" dir="ltr">
-                                    <input type="text" id="link-raw-fmt" readonly class="input-field flex-1 px-2.5 py-1.5 text-xs font-mono w-full outline-none" aria-label="Raw config subscription link" data-i18n-aria="rawLinkAria">
+                                    <input type="text" id="link-raw-fmt" readonly class="input-field flex-1 px-2.5 py-1.5 text-xs font-mono w-full outline-none" aria-label="Raw config subscription link">
                                     <button onclick="copyLink('link-raw-fmt')" class="px-2.5 py-1.5 rounded-[4px] text-xs font-bold bg-primary text-white flex items-center gap-1 hover:bg-blue-600 transition-colors">
                                         <span data-i18n="copy">Copy</span>
                                     </button>
-                                    <button onclick="showQRModal(document.getElementById('link-raw-fmt').value)" class="p-1.5 rounded-[4px] border border-inner hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-center" aria-label="Show QR" data-i18n-aria="showQr">
+                                    <button onclick="showQRModal(document.getElementById('link-raw-fmt').value)" class="p-1.5 rounded-[4px] border border-inner hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-center" aria-label="Show QR">
                                         <svg class="w-3.5 h-3.5 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm14 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
                                     </button>
                                 </div>
@@ -510,15 +477,15 @@
                             <!-- Base64 -->
                             <div class="p-3 rounded-[4px] border border-inner space-y-2 bg-black/[0.02] dark:bg-white/[0.02]">
                                 <div class="flex justify-between items-center" dir="ltr">
-                                    <span class="text-xs font-bold text-left" dir="ltr" style="color: var(--text-primary);" data-i18n="base64Sub">Base64 Sub (V2Ray / Shadowrocket)</span>
+                                    <span class="text-xs font-bold text-left" dir="ltr" style="color: var(--text-primary);">Base64 Sub (V2Ray / Shadowrocket)</span>
                                     <span class="text-[9px] font-mono uppercase tracking-wider font-bold px-1.5 py-0.5 rounded-[4px]" style="background: rgba(22, 163, 74, 0.15); color: #16A34A;">BASE64</span>
                                 </div>
                                 <div class="flex gap-1.5" dir="ltr">
-                                    <input type="text" id="link-base64-fmt" readonly class="input-field flex-1 px-2.5 py-1.5 text-xs font-mono w-full outline-none" aria-label="Base64 subscription link" data-i18n-aria="base64LinkAria">
+                                    <input type="text" id="link-base64-fmt" readonly class="input-field flex-1 px-2.5 py-1.5 text-xs font-mono w-full outline-none" aria-label="Base64 subscription link">
                                     <button onclick="copyLink('link-base64-fmt')" class="px-2.5 py-1.5 rounded-[4px] text-xs font-bold bg-success text-white flex items-center gap-1 hover:bg-green-700 transition-colors">
                                         <span data-i18n="copy">Copy</span>
                                     </button>
-                                    <button onclick="showQRModal(document.getElementById('link-base64-fmt').value)" class="p-1.5 rounded-[4px] border border-inner hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-center" aria-label="Show QR" data-i18n-aria="showQr">
+                                    <button onclick="showQRModal(document.getElementById('link-base64-fmt').value)" class="p-1.5 rounded-[4px] border border-inner hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-center" aria-label="Show QR">
                                         <svg class="w-3.5 h-3.5 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm14 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
                                     </button>
                                 </div>
@@ -527,15 +494,15 @@
                             <!-- Singbox -->
                             <div class="p-3 rounded-[4px] border border-inner space-y-2 bg-black/[0.02] dark:bg-white/[0.02]">
                                 <div class="flex justify-between items-center" dir="ltr">
-                                    <span class="text-xs font-bold text-left" dir="ltr" style="color: var(--text-primary);" data-i18n="singboxSub">Sing-box Subscription (JSON)</span>
+                                    <span class="text-xs font-bold text-left" dir="ltr" style="color: var(--text-primary);">Sing-box Subscription (JSON)</span>
                                     <span class="text-[9px] font-mono uppercase tracking-wider font-bold px-1.5 py-0.5 rounded-[4px]" style="background: rgba(217, 119, 6, 0.15); color: #D97706;">SINGBOX</span>
                                 </div>
                                 <div class="flex gap-1.5" dir="ltr">
-                                    <input type="text" id="link-singbox-fmt" readonly class="input-field flex-1 px-2.5 py-1.5 text-xs font-mono w-full outline-none" aria-label="Sing-box subscription link" data-i18n-aria="singboxLinkAria">
+                                    <input type="text" id="link-singbox-fmt" readonly class="input-field flex-1 px-2.5 py-1.5 text-xs font-mono w-full outline-none" aria-label="Sing-box subscription link">
                                     <button onclick="copyLink('link-singbox-fmt')" class="px-2.5 py-1.5 rounded-[4px] text-xs font-bold bg-warning text-white flex items-center gap-1 hover:bg-amber-700 transition-colors">
                                         <span data-i18n="copy">Copy</span>
                                     </button>
-                                    <button onclick="showQRModal(document.getElementById('link-singbox-fmt').value)" class="p-1.5 rounded-[4px] border border-inner hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-center" aria-label="Show QR" data-i18n-aria="showQr">
+                                    <button onclick="showQRModal(document.getElementById('link-singbox-fmt').value)" class="p-1.5 rounded-[4px] border border-inner hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-center" aria-label="Show QR">
                                         <svg class="w-3.5 h-3.5 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm14 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
                                     </button>
                                 </div>
@@ -544,15 +511,15 @@
                             <!-- Clash -->
                             <div class="p-3 rounded-[4px] border border-inner space-y-2 bg-black/[0.02] dark:bg-white/[0.02]">
                                 <div class="flex justify-between items-center" dir="ltr">
-                                    <span class="text-xs font-bold text-left" dir="ltr" style="color: var(--text-primary);" data-i18n="clashSub">Clash Subscription (YAML)</span>
+                                    <span class="text-xs font-bold text-left" dir="ltr" style="color: var(--text-primary);">Clash Subscription (YAML)</span>
                                     <span class="text-[9px] font-mono uppercase tracking-wider font-bold px-1.5 py-0.5 rounded-[4px]" style="background: rgba(139, 92, 246, 0.15); color: #8B5CF6;">CLASH</span>
                                 </div>
                                 <div class="flex gap-1.5" dir="ltr">
-                                    <input type="text" id="link-clash-fmt" readonly class="input-field flex-1 px-2.5 py-1.5 text-xs font-mono w-full outline-none" aria-label="Clash subscription link" data-i18n-aria="clashLinkAria">
+                                    <input type="text" id="link-clash-fmt" readonly class="input-field flex-1 px-2.5 py-1.5 text-xs font-mono w-full outline-none" aria-label="Clash subscription link">
                                     <button onclick="copyLink('link-clash-fmt')" class="px-2.5 py-1.5 rounded-[4px] text-xs font-bold bg-secondary text-white flex items-center gap-1 hover:bg-purple-700 transition-colors">
                                         <span data-i18n="copy">Copy</span>
                                     </button>
-                                    <button onclick="showQRModal(document.getElementById('link-clash-fmt').value)" class="p-1.5 rounded-[4px] border border-inner hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-center" aria-label="Show QR" data-i18n-aria="showQr">
+                                    <button onclick="showQRModal(document.getElementById('link-clash-fmt').value)" class="p-1.5 rounded-[4px] border border-inner hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-center" aria-label="Show QR">
                                         <svg class="w-3.5 h-3.5 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm14 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
                                     </button>
                                 </div>
@@ -561,15 +528,15 @@
                             <!-- v2rayN JSON -->
                             <div class="p-3 rounded-[4px] border border-inner space-y-2 bg-black/[0.02] dark:bg-white/[0.02] md:col-span-2">
                                 <div class="flex justify-between items-center" dir="ltr">
-                                    <span class="text-xs font-bold text-left" dir="ltr" style="color: var(--text-primary);" data-i18n="v2raynSub">v2rayN Subscription (JSON)</span>
+                                    <span class="text-xs font-bold text-left" dir="ltr" style="color: var(--text-primary);">v2rayN Subscription (JSON)</span>
                                     <span class="text-[9px] font-mono uppercase tracking-wider font-bold px-1.5 py-0.5 rounded-[4px]" style="background: rgba(59, 130, 246, 0.15); color: #3B82F6;">V2RAYN</span>
                                 </div>
                                 <div class="flex gap-1.5" dir="ltr">
-                                    <input type="text" id="link-v2rayn-fmt" readonly class="input-field flex-1 px-2.5 py-1.5 text-xs font-mono w-full outline-none" aria-label="v2rayN JSON subscription link" data-i18n-aria="v2raynLinkAria">
+                                    <input type="text" id="link-v2rayn-fmt" readonly class="input-field flex-1 px-2.5 py-1.5 text-xs font-mono w-full outline-none" aria-label="v2rayN JSON subscription link">
                                     <button onclick="copyLink('link-v2rayn-fmt')" class="px-2.5 py-1.5 rounded-[4px] text-xs font-bold bg-primary text-white flex items-center gap-1 hover:bg-blue-600 transition-colors">
                                         <span data-i18n="copy">Copy</span>
                                     </button>
-                                    <button onclick="showQRModal(document.getElementById('link-v2rayn-fmt').value)" class="p-1.5 rounded-[4px] border border-inner hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-center" aria-label="Show QR" data-i18n-aria="showQr">
+                                    <button onclick="showQRModal(document.getElementById('link-v2rayn-fmt').value)" class="p-1.5 rounded-[4px] border border-inner hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-center" aria-label="Show QR">
                                         <svg class="w-3.5 h-3.5 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm14 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
                                     </button>
                                 </div>
@@ -606,7 +573,7 @@
 
                 <!-- Raw Content Retrieval -->
                 <div class="mt-6 pt-4 border-t border-inner flex flex-col sm:flex-row justify-between items-center gap-3">
-                    <div class="text-xs text-secondary" data-i18n="advancedRaw">
+                    <div class="text-xs text-secondary">
                         Advanced users can retrieve raw config blocks manually.
                     </div>
                     <div class="flex gap-2 w-full sm:w-auto">
@@ -624,12 +591,12 @@
     <!-- QR Modal -->
     <div id="qr-modal" class="fixed inset-0 modal-overlay z-50 hidden items-center justify-center p-4 transition-opacity duration-200 opacity-0" role="dialog" aria-modal="true" aria-labelledby="qr-title">
         <div class="modal-card max-w-sm w-full p-6 relative shadow-xl transform scale-95 transition-transform duration-200">
-            <button onclick="closeQRModal()" class="absolute top-4 right-4 p-1.5 rounded-[4px] hover:bg-black/5 dark:hover:bg-white/5 transition-colors" aria-label="Close modal" data-i18n-aria="closeModal">
+            <button onclick="closeQRModal()" class="absolute top-4 right-4 p-1.5 rounded-[4px] hover:bg-black/5 dark:hover:bg-white/5 transition-colors" aria-label="Close modal">
                 <svg class="w-5 h-5 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
             </button>
-            <h3 class="text-base font-display font-bold mb-4 text-center" style="color: var(--text-primary);" id="qr-title" data-i18n="qrTitle">Scan QR Code</h3>
+            <h3 class="text-base font-display font-bold mb-4 text-center" style="color: var(--text-primary);" id="qr-title">Scan QR Code</h3>
             <div class="bg-white p-3 rounded-[4px] border border-inner mb-4 mx-auto w-fit">
-                <img id="qr-img" src="" alt="QR Code" data-i18n-alt="qrCodeAlt" class="w-48 h-48 sm:w-52 sm:h-52">
+                <img id="qr-img" src="" alt="QR Code" class="w-48 h-48 sm:w-52 sm:h-52">
             </div>
             <p id="qr-text" class="text-xs text-center text-secondary font-mono break-all mb-4 px-2 bg-black/5 dark:bg-white/5 py-2 rounded-[4px] border border-inner"></p>
             <button onclick="closeQRModal()" class="btn-primary w-full py-2.5 font-bold" data-i18n="close">Close</button>
@@ -639,7 +606,7 @@
     <!-- Toast Notification -->
     <div id="toast" class="fixed top-8 left-1/2 -translate-x-1/2 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2 rounded-[4px] border border-slate-700 dark:border-slate-300 shadow-lg font-bold text-xs z-50 transition-all transform -translate-y-4 opacity-0 pointer-events-none flex items-center gap-2">
         <svg class="w-4 h-4 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-        <span data-i18n="notification">Notification</span>
+        <span>Notification</span>
     </div>
 
     <script>
@@ -672,22 +639,7 @@
                 limitExceeded: 'Limit Exceeded',
                 dailyLimitExceeded: 'Daily Limit Exceeded',
                 availableFormats: 'Available Subscription Formats',
-                formatsDesc: 'Use these links to explicitly request specific configuration formats.',
-                subscriber: 'SUBSCRIBER', themeLight: 'Light', themeDark: 'Dark',
-                toggleTheme: 'Toggle theme', toggleLanguage: 'Change language',
-                connectionIp: 'Connection IP', detecting: 'Detecting...',
-                helpSupport: 'Help & Support',
-                supportDesc: 'Having trouble connecting? Keep your client apps updated or contact support for assistance.',
-                telegramSupport: 'Telegram Support', recommended: 'Recommended',
-                rawConfigs: 'Raw Configs (Text/URI)', base64Sub: 'Base64 Subscription (V2Ray / Shadowrocket)',
-                singboxSub: 'Sing-box Subscription (JSON)', clashSub: 'Clash Subscription (YAML)',
-                v2raynSub: 'v2rayN Subscription (JSON)',
-                advancedRaw: 'Advanced users can retrieve raw configuration content manually.',
-                notification: 'Notification', showQr: 'Show QR code', closeModal: 'Close modal',
-                qrCodeAlt: 'QR code', universalLinkAria: 'Universal subscription link',
-                rawLinkAria: 'Raw configuration subscription link', base64LinkAria: 'Base64 subscription link',
-                singboxLinkAria: 'Sing-box subscription link', clashLinkAria: 'Clash subscription link',
-                v2raynLinkAria: 'v2rayN JSON subscription link'
+                formatsDesc: 'Use these links to explicitly request specific configuration formats.'
             },
             fa: {
                 totalUsage: 'مصرف کل',
@@ -717,22 +669,7 @@
                 limitExceeded: 'از حد مجاز رد شده',
                 dailyLimitExceeded: 'از حد روزانه رد شده',
                 availableFormats: 'فرمت‌های اشتراک در دسترس',
-                formatsDesc: 'از این لینک‌ها برای دریافت مستقیم پیکربندی در قالب دلخواه استفاده کنید.',
-                subscriber: 'مشترک', themeLight: 'روشن', themeDark: 'تاریک',
-                toggleTheme: 'تغییر پوسته', toggleLanguage: 'تغییر زبان',
-                connectionIp: 'آی‌پی اتصال', detecting: 'در حال شناسایی...',
-                helpSupport: 'راهنما و پشتیبانی',
-                supportDesc: 'اگر در اتصال مشکل دارید، برنامه‌های کلاینت خود را به‌روز نگه دارید یا برای دریافت راهنمایی با پشتیبانی تماس بگیرید.',
-                telegramSupport: 'پشتیبانی تلگرام', recommended: 'پیشنهادی',
-                rawConfigs: 'کانفیگ خام (متن / URI)', base64Sub: 'اشتراک Base64 (V2Ray / Shadowrocket)',
-                singboxSub: 'اشتراک Sing-box (JSON)', clashSub: 'اشتراک Clash (YAML)',
-                v2raynSub: 'اشتراک v2rayN (JSON)',
-                advancedRaw: 'کاربران حرفه‌ای می‌توانند محتوای خام کانفیگ‌ها را به‌صورت دستی دریافت کنند.',
-                notification: 'اعلان', showQr: 'نمایش کد QR', closeModal: 'بستن پنجره',
-                qrCodeAlt: 'کد QR', universalLinkAria: 'لینک اشتراک عمومی',
-                rawLinkAria: 'لینک اشتراک کانفیگ خام', base64LinkAria: 'لینک اشتراک Base64',
-                singboxLinkAria: 'لینک اشتراک Sing-box', clashLinkAria: 'لینک اشتراک Clash',
-                v2raynLinkAria: 'لینک اشتراک JSON برای v2rayN'
+                formatsDesc: 'از این لینک‌ها برای درخواست مستقیم فرمت‌های خاص پیکربندی استفاده کنید.'
             }
         };
 
@@ -741,77 +678,49 @@
 
         function applyTheme() {
             const root = document.documentElement;
-            const themeIcon = document.getElementById('theme-icon');
             const themeLabel = document.getElementById('theme-label');
-            if (!root) return;
-
-            root.classList.toggle('dark', Boolean(isDark));
-            if (themeIcon) themeIcon.textContent = isDark ? '☀️' : '🌙';
-            if (themeLabel) {
-                const t = I18N[currentLang] || I18N.en;
-                themeLabel.textContent = isDark ? t.themeLight : t.themeDark;
+            if (isDark) {
+                root.classList.add('dark');
+                document.getElementById('theme-icon').textContent = '☀️';
+                if (themeLabel) themeLabel.textContent = currentLang === 'fa' ? 'روشن' : 'Light';
+            } else {
+                root.classList.remove('dark');
+                document.getElementById('theme-icon').textContent = '🌙';
+                if (themeLabel) themeLabel.textContent = currentLang === 'fa' ? 'تاریک' : 'Dark';
             }
-            const themeButton = document.getElementById('theme-toggle');
-            if (themeButton) {
-                themeButton.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-                themeButton.setAttribute('title', (I18N[currentLang] || I18N.en).toggleTheme);
-            }
-            try { localStorage.setItem('sub-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+            try { localStorage.setItem('sub-theme', isDark ? 'dark' : 'light'); } catch(e) {}
         }
 
         function applyLang() {
-            const t = I18N[currentLang] || I18N.en;
+            const t = I18N[currentLang];
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
-                if (el.id === 'client-ip' &&
-                    !['Detecting...', 'در حال شناسایی...'].includes(el.textContent.trim())) return;
-                if (Object.prototype.hasOwnProperty.call(t, key)) el.textContent = t[key];
+                if (t[key]) el.textContent = t[key];
             });
-            document.querySelectorAll('[data-i18n-title]').forEach(el => {
-                const key = el.getAttribute('data-i18n-title');
-                if (Object.prototype.hasOwnProperty.call(t, key)) el.setAttribute('title', t[key]);
-            });
-            document.querySelectorAll('[data-i18n-aria]').forEach(el => {
-                const key = el.getAttribute('data-i18n-aria');
-                if (Object.prototype.hasOwnProperty.call(t, key)) el.setAttribute('aria-label', t[key]);
-            });
-            document.querySelectorAll('[data-i18n-alt]').forEach(el => {
-                const key = el.getAttribute('data-i18n-alt');
-                if (Object.prototype.hasOwnProperty.call(t, key)) el.setAttribute('alt', t[key]);
-            });
-
-            const isPersian = currentLang === 'fa';
-            document.documentElement.setAttribute('dir', isPersian ? 'rtl' : 'ltr');
-            document.documentElement.setAttribute('lang', isPersian ? 'fa' : 'en');
-            const langIcon = document.getElementById('lang-icon');
-            const langLabel = document.getElementById('lang-label');
-            const langButton = document.getElementById('lang-toggle');
-            if (langIcon) langIcon.textContent = isPersian ? '🇮🇷' : '🇺🇸';
-            if (langLabel) langLabel.textContent = isPersian ? 'FA' : 'EN';
-            if (langButton) {
-                langButton.setAttribute('aria-pressed', isPersian ? 'true' : 'false');
-                langButton.setAttribute('title', t.toggleLanguage);
+            if (currentLang === 'fa') {
+                document.documentElement.setAttribute('dir', 'rtl');
+                document.documentElement.setAttribute('lang', 'fa');
+                document.getElementById('lang-icon').textContent = '🇮🇷';
+                document.getElementById('lang-label').textContent = 'FA';
+            } else {
+                document.documentElement.setAttribute('dir', 'ltr');
+                document.documentElement.setAttribute('lang', 'en');
+                document.getElementById('lang-icon').textContent = '🇺🇸';
+                document.getElementById('lang-label').textContent = 'EN';
             }
-
-            const unlimitedText = isPersian ? 'نامحدود' : 'Unlimited';
-            document.querySelectorAll('main span, main p').forEach(el => {
-                if (el.children.length === 0 && ['Unlimited', 'نامحدود'].includes(el.textContent.trim())) {
-                    el.textContent = unlimitedText;
-                }
-            });
             initStatusBadge();
-            try { localStorage.setItem('sub-lang', currentLang); } catch (e) {}
-            applyTheme();
+            try { localStorage.setItem('sub-lang', currentLang); } catch(e) {}
         }
 
         function toggleTheme() {
-            isDark = !document.documentElement.classList.contains('dark');
+            isDark = !isDark;
             applyTheme();
         }
 
         function toggleLang() {
             currentLang = currentLang === 'en' ? 'fa' : 'en';
             applyLang();
+            applyTheme();
         }
 
         function initStatusBadge() {
@@ -1049,17 +958,18 @@
         (function init() {
             try {
                 const savedTheme = localStorage.getItem('sub-theme');
-                if (savedTheme === 'dark' || savedTheme === 'light') isDark = savedTheme === 'dark';
-            } catch (e) {}
+                if (savedTheme) isDark = savedTheme === 'dark';
+            } catch(e) {}
             try {
                 const savedLang = localStorage.getItem('sub-lang');
-                if (savedLang === 'fa' || savedLang === 'en') currentLang = savedLang;
-            } catch (e) {}
-
-            applyLang();
+                if (savedLang && I18N[savedLang]) currentLang = savedLang;
+            } catch(e) {}
             applyTheme();
+            applyLang();
+
             const normalLink = resolveSubscriptionUrl();
             setupInputs(normalLink, '__USER_NAME__');
+
             hydrateFromApi();
         })();
     </script>
